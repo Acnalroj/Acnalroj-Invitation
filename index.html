@@ -211,10 +211,12 @@ function music(){const A=window.AudioContext||window.webkitAudioContext;if(!A||a
 const N=[523,659,784,1047,494,587,784,988,440,523,659,880,349,440,523,698];let i=0;
 const play=(f,d,v)=>{const o=ac.createOscillator(),e=ac.createGain(),t=ac.currentTime;o.frequency.value=f;e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(ac.destination);o.start(t);o.stop(t+d)};
 setInterval(()=>{if(ac.state!=='running')return;if(i%4==0)play(N[i]/4,2.4,.12);play(N[i],1.6,.1);i=(i+1)%16},480);
-const b=document.createElement('button');b.textContent='Music off';b.style.cssText='position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;padding:8px 14px;border-radius:30px;border:1px solid #b98f52;background:#fbf5ec;color:#4a2c17;font:600 15px Cormorant Garamond,serif;cursor:pointer';
-b.onclick=()=>{quiet=!quiet;quiet?ac.suspend():ac.resume();b.textContent=quiet?'Music on':'Music off'};document.body.append(b);
+const b=document.createElement('button');b.textContent='🔊 Music on';b.style.cssText='position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;padding:8px 14px;border-radius:30px;border:1px solid #b98f52;background:#fbf5ec;color:#4a2c17;font:600 15px Cormorant Garamond,serif;cursor:pointer';
+b.onclick=()=>{quiet=!quiet;quiet?ac.suspend():ac.resume();b.textContent=quiet?'🔇 Music off':'🔊 Music on'};document.body.append(b);
 document.addEventListener('visibilitychange',()=>{document.hidden||quiet?ac.suspend():ac.resume()})}
-$('env').onclick=()=>{music();$('env').classList.add('open');setTimeout(()=>{$('cover').hidden=true;$('card').hidden=false;document.body.classList.add('opened');scrollTo(0,0)},1100)};
+music();
+document.addEventListener('click',()=>{if(ac&&!quiet&&ac.state!=='running')ac.resume()});
+$('env').onclick=()=>{$('env').classList.add('open');setTimeout(()=>{$('cover').hidden=true;$('card').hidden=false;document.body.classList.add('opened');scrollTo(0,0)},1100)};
 [...document.querySelector('.arch').children].forEach((e,i)=>e.style.setProperty('--i',i));
 const io=new IntersectionObserver(a=>a.forEach(n=>n.isIntersecting&&n.target.classList.add('in')),{threshold:.15});
 document.querySelectorAll('section>*').forEach(e=>{e.classList.add('rv');io.observe(e)});
